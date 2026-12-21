@@ -1,0 +1,28 @@
+{"timestamp":"00:00:00.640","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:00.641","source":"Server","level":"LOG","message":"✓ Generated AGENTS.md for AI agents. Set `agentRules: false` in next.config to disable."}
+{"timestamp":"00:00:00.641","source":"Server","level":"LOG","message":"✓ Generated upgrade instructions in AGENTS.md. Set `experimental.agentUpgrade: false` in next.config to disable."}
+{"timestamp":"00:00:05.624","source":"Server","level":"WARN","message":"⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using \"http://localhost:3000\". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase"}
+{"timestamp":"00:00:06.020","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:02:30.195","source":"Server","level":"LOG","message":"✓ Compiled in 207ms"}
+{"timestamp":"00:02:41.602","source":"Server","level":"LOG","message":"✓ Compiled in 169ms"}
+{"timestamp":"00:03:01.565","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:03:01.730","source":"Browser","level":"WARN","message":"GSAP target .hero-arch path not found. https://gsap.com"}
+{"timestamp":"00:03:01.826","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mGSAP target .hero-arch path not found. https://gsap.com\\u001b[39m\" \"\\u001b[2m(components/Motion.tsx:67:12)\\u001b[22m\""}
+{"timestamp":"00:03:01.827","source":"Browser","level":"WARN","message":"GSAP target  not found. https://gsap.com"}
+{"timestamp":"00:03:01.833","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mGSAP target  not found. https://gsap.com\\u001b[39m\" \"\\u001b[2m(components/Motion.tsx:67:12)\\u001b[22m\""}
+{"timestamp":"00:03:01.833","source":"Browser","level":"WARN","message":"GSAP target  not found. https://gsap.com"}
+{"timestamp":"00:03:01.848","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mGSAP target  not found. https://gsap.com\\u001b[39m\" \"\\u001b[2m(<anonymous>)\\u001b[22m\""}
+{"timestamp":"00:03:01.849","source":"Browser","level":"WARN","message":"GSAP target .hero-arch path not found. https://gsap.com"}
+{"timestamp":"00:03:01.855","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mGSAP target .hero-arch path not found. https://gsap.com\\u001b[39m\" \"\\u001b[2m(components/Motion.tsx:67:12)\\u001b[22m\""}
+{"timestamp":"00:03:01.855","source":"Browser","level":"WARN","message":"GSAP target  not found. https://gsap.com"}
+{"timestamp":"00:03:01.857","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mGSAP target  not found. https://gsap.com\\u001b[39m\" \"\\u001b[2m(components/Motion.tsx:67:12)\\u001b[22m\""}
+{"timestamp":"00:03:01.857","source":"Browser","level":"WARN","message":"GSAP target  not found. https://gsap.com"}
+{"timestamp":"00:03:01.860","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mGSAP target  not found. https://gsap.com\\u001b[39m\""}
+{"timestamp":"00:03:03.892","source":"Server","level":"LOG","message":"✓ Compiled in 102ms"}
+{"timestamp":"00:03:12.601","source":"Server","level":"LOG","message":"✓ Compiled in 175ms"}
+{"timestamp":"00:04:14.137","source":"Server","level":"LOG","message":"✓ Compiled in 155ms"}
+{"timestamp":"00:04:41.693","source":"Server","level":"LOG","message":"✓ Compiled in 63ms"}
+{"timestamp":"00:04:48.228","source":"Server","level":"LOG","message":"✓ Compiled in 11ms"}
+{"timestamp":"00:05:13.988","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:07:08.394","source":"Server","level":"LOG","message":"✓ Compiled in 130ms"}
+{"timestamp":"00:07:24.753","source":"Server","level":"LOG","message":"✓ Compiled in 235ms"}
