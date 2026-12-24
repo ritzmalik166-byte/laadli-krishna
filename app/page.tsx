@@ -239,7 +239,7 @@ export default function Home() {
         </div>
         <div className="wrap footer-legal">
           <p>Disclaimer: The contents of this website are for information only and do not constitute an offer. Images are indicative. Please verify all details, including RERA registration, with our sales team before making a decision.</p>
-          <div className="footer-bottom"><span>© 2026 Laadli Infra Private Limited · All rights reserved</span><span>Privacy Policy &nbsp;|&nbsp; Terms of Use</span></div>
+          <div className="footer-bottom"><span>© 2026 Laadli Infra Private Limited · All rights reserved<span className="footer-credit">Developed by <a href="https://ritzmediaworld.com" target="_blank" rel="noopener">Ritz Media World</a></span></span><span>Privacy Policy &nbsp;|&nbsp; Terms of Use</span></div>
         </div>
       </footer>
     </>

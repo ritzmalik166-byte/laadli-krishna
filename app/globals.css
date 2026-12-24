@@ -432,3 +432,8 @@ section { position: relative; padding: clamp(80px, 10vw, 128px) 0; overflow: hid
 @keyframes hn-flutter { from { transform: rotateY(0deg) translateX(-6px); } to { transform: rotateY(70deg) translateX(8px); } }
 @keyframes hn-bird { from { transform: translate(0, 0); } 50% { transform: translate(55vw, -3vh); } to { transform: translate(110vw, 1vh); } }
 @keyframes hn-flap { from { transform: scaleY(1); } to { transform: scaleY(.35); } }
+
+/* Footer credit */
+.footer-credit { display: block; margin-top: 4px; font-size: .85em; }
+.footer-credit a { color: var(--gold-2); text-decoration: underline; text-underline-offset: 2px; }
+.footer-credit a:hover { color: #fff; }
