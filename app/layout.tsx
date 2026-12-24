@@ -19,7 +19,7 @@ const deva = Noto_Serif_Devanagari({ subsets: ["devanagari"], weight: ["400", "5
 export const metadata: Metadata = {
   title: "Laadli Group — Premium Residences in Vrindavan, Mathura",
   description: "Building sanctuaries in the land of Shri Krishna, where contemporary craftsmanship meets timeless devotion. Every Laadli home is crafted with reverence for what Vrindavan means.",
-  openGraph: { title: "Laadli Group — Where dreams come home", images: ["/img/hero-krishna.jpg"] },
+  openGraph: { title: "Laadli Group — Where dreams come home", images: ["/img/Laadli-Krishna-Website-Images-Home-Page-1920-1080px.jpg"] },
 };
 
 export const viewport: Viewport = { themeColor: "#061c21" };

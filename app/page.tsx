@@ -1,10 +1,9 @@
 import Header from "@/components/Header";
 import Feather from "@/components/Feather";
+import HeroNature from "@/components/HeroNature";
 import Testimonials from "@/components/Testimonials";
 import EnquiryForm from "@/components/EnquiryForm";
 import { Arrow, ArrowUR, Flute, Pot, Mountain, Circle } from "@/components/Icons";
-
-const chants = ["हरे राम हरे कृष्ण", "राधे राधे", "हरे कृष्ण हरे राम", "जय श्री कृष्ण", "राधे राधे", "गोविंद बोलो", "हरि बोल"];
 
 const stats = [
   [4, "+", "Projects delivered"],
@@ -21,12 +20,19 @@ const leelas = [
   { Icon: Circle, deva: "रास लीला", title: "The circle of community", text: "A goushala, meditation centre and resort-style clubhouse that bring neighbours together every day." },
 ];
 
-const amenities = ["Meditation Center", "Goushala", "Swimming Pool", "Resort", "Mini Golf Course", "Open Gym"];
+const projects = [
+  ["Laadli Govindvan", "Vrindavan, Mathura, Uttar Pradesh", "/img/lg/govindvan.webp", "A gated residential plotted township on the prime VIP Road–Sunrakh Road corridor of Vrindavan.", "Gated Residential Plots"],
+  ["Laadli Shyamavan", "Khatu Shyam Ji, Sikar, Rajasthan", "/img/lg/shyamavan.webp", "A gated plotted township on the NH-52 Jaipur–Sikar Highway, about 5 minutes from Shree Khatu Shyam Ji Mandir.", "Gated Residential Plots"],
+  ["Laadli Heights", "Vrindavan, Mathura", "/img/lg/heights.webp", "Residential apartments in Vrindavan, Mathura. Speak with our team for configurations and current availability.", "Residential Apartments"],
+  ["Laadli Radhavan", "Vrindavan, Mathura", "/img/lg/radhavan.webp", "Our next plotted community in Vrindavan. Register your interest and our team will share details as they are announced.", "Coming Soon"],
+] as const;
+
+const amenities = ["Gaushala", "Meditation Center", "Mini Golf Course", "Resort", "Open Gym", "Swimming Pool"];
 
 const updates = [
-  { tag: "Careers", title: "Careers at Laadli", text: "Join a purpose-driven team building sacred, thoughtfully crafted spaces in Vrindavan, where growth is rooted in devotion and care.", cta: "View openings", img: "/img/careers-team-800.webp" },
-  { tag: "Media", title: "Media Hub", text: "Your go-to source for the latest updates, launches and announcements from across the Laadli Group.", cta: "Read the news", img: "/img/media-hub-800.webp" },
-  { tag: "Blog", title: "Laadli Blog", text: "Insights, stories and perspectives on sacred living, real estate and life in Vrindavan.", cta: "Read the blog", img: "/img/blog-800.webp" },
+  { tag: "Careers", title: "Careers at Laadli", text: "Join a purpose-driven team building sacred, thoughtfully crafted spaces in Vrindavan — where growth is rooted in devotion and care.", cta: "View openings", img: "/img/lg/careers-team.webp", href: "https://www.laadligroup.com/careers/" },
+  { tag: "Media", title: "Media Hub", text: "Your go-to source for the latest updates, launches and announcements from across the Laadli Group.", cta: "Read the news", img: "/img/lg/media-hub.webp", href: "https://www.laadligroup.com/news-media/#media-hub" },
+  { tag: "Blog", title: "Laadli Blog", text: "Insights, stories and perspectives on sacred living, real estate and life in Vrindavan.", cta: "Read the blog", img: "/img/lg/blog.webp", href: "https://www.laadligroup.com/news-media/#blog" },
 ];
 
 export default function Home() {
@@ -36,16 +42,11 @@ export default function Home() {
       <main id="top">
         {/* ───────────── HERO ───────────── */}
         <section className="hero">
-          {/* The full painting, edge to edge: a soft blurred plate fills the screen,
-              the whole sharp image sits over it, melting into the night at its edges. */}
-          <div className="hero-scene" aria-hidden>
-            <img className="hero-plate" src="/img/hero-krishna-640.jpg" alt="" />
-            <span className="hero-moon" />
-          </div>
           <div className="hero-photo">
-            <img src="/img/hero-krishna.jpg" alt="Shri Krishna playing the flute beneath a full moon beside a peacock on the banks of the Yamuna, temples glowing across the water" fetchPriority="high" />
-            <span className="mist mist--1" /><span className="mist mist--2" />
-            <span className="notes" aria-hidden>{["♪", "♫", "♪", "♩", "♫", "♪"].map((n, k) => <i key={k} style={{ "--k": k } as React.CSSProperties}>{n}</i>)}</span>
+            <div className="hero-painting">
+              <img src="/img/krishna-riverside.png" width={1440} height={920} alt="Shri Krishna playing the flute beneath a banyan tree beside the Yamuna, with peacocks, grazing cows and lotus flowers" fetchPriority="high" />
+              <HeroNature />
+            </div>
           </div>
           <span className="hero-shade" aria-hidden />
           <span className="stars" aria-hidden />
@@ -73,13 +74,6 @@ export default function Home() {
             <span className="deva">आरंभ</span><i /><span>Scroll to begin your aarambh</span>
           </a>
         </section>
-
-        {/* ───────────── CHANT TICKER ───────────── */}
-        <div className="ticker" aria-label="Hare Krishna chants">
-          <div className="ticker-track">
-            {[...chants, ...chants, ...chants, ...chants].map((c, k) => <span key={k}>{c}<i /></span>)}
-          </div>
-        </div>
 
         {/* ───────────── STORY ───────────── */}
         <section className="story section--cream" id="story">
@@ -133,19 +127,16 @@ export default function Home() {
             <div>
               <p className="eyebrow" data-reveal>Our projects</p>
               <h2 data-split>Iconic <em>masterpieces</em></h2>
-              <p className="sub" data-reveal>Crafting excellence across verticals in the sacred land of Braj.</p>
+              <p className="sub" data-reveal>From the VIP Road corridor of Vrindavan to the land of Khatu Shyam Ji, every Laadli community is planned with patience and built on trust.</p>
             </div>
-            <a href="#enquire" className="btn btn--outline" data-reveal>View all projects <Arrow /></a>
+            <a href="https://www.laadligroup.com/" target="_blank" rel="noopener" className="btn btn--outline" data-reveal>View all projects <Arrow /></a>
           </div>
           <div className="wrap project-grid">
-            {[
-              ["Laadli Govindvan", "Vrindavan, Mathura", "/img/govindvan-1200.webp", "Villas and plotted homes among lotus ponds and old trees, a short walk from the temples."],
-              ["Laadli Heights", "Vrindavan, Mathura", "/img/heights-600.webp", "Sky residences with a resort pool and sunset views over the land of Braj."],
-            ].map(([name, loc, img, line], k) => (
-              <a href="#enquire" className="project" key={name} data-reveal={k * 0.15}>
+            {projects.map(([name, loc, img, line, tag], k) => (
+              <a href={`https://www.laadligroup.com/projects/${name.toLowerCase().replace(/ /g, "-")}/`} target="_blank" rel="noopener" className="project" key={name} data-reveal={(k % 2) * 0.15}>
                 <div className="project-media" data-clip>
                   <img src={img} alt={`${name}, ${loc}`} loading="lazy" />
-                  <span className="tag">Residential</span>
+                  <span className="tag">{tag}</span>
                   <p className="project-line">{line}</p>
                 </div>
                 <div className="project-meta">
@@ -161,13 +152,13 @@ export default function Home() {
         <section className="amenities section--sand" id="amenities">
           <div className="wrap amen-row">
             <div className="amen-media" data-clip>
-              <img src="/img/amenity-meditation-880.webp" alt="Meditation pavilion beside a still pool at sunrise" loading="lazy" />
+              <img src="/img/lg/amenity-meditation.webp" alt="Meditation pavilion beside a still pool at sunrise" loading="lazy" />
               <span className="amen-label"><span className="deva">ध्यान केंद्र</span>Meditation Center</span>
             </div>
             <div className="amen-content">
               <p className="eyebrow" data-reveal>Amenities</p>
               <h2 data-split>A sanctuary for <br /><em>everyday living.</em></h2>
-              <p className="sub" data-reveal>Thoughtfully curated amenities that balance devotion, wellness and leisure, so every day in Vrindavan feels like a retreat.</p>
+              <p className="sub" data-reveal>Every Laadli community is planned around the things that make a day feel complete, from a morning swim to an evening of quiet reflection. Thoughtfully curated amenities that balance devotion, wellness and leisure, so every day in Vrindavan feels like a retreat.</p>
               <ul className="amen-list" data-stagger>
                 {amenities.map((a, k) => <li key={a}><small>0{k + 1}</small>{a}</li>)}
               </ul>
@@ -186,7 +177,7 @@ export default function Home() {
           </div>
           <div className="wrap update-grid" data-stagger>
             {updates.map((u, k) => (
-              <a href="#enquire" className="update" key={u.title} data-tilt>
+              <a href={u.href} target="_blank" rel="noopener" className="update" key={u.title} data-tilt>
                 <div className="update-img"><img src={u.img} alt="" loading="lazy" /></div>
                 <div className="update-top"><small>{u.tag}</small><span>0{k + 1}</span></div>
                 <h3>{u.title}</h3>
@@ -199,6 +190,11 @@ export default function Home() {
 
         {/* ───────────── TESTIMONIALS ───────────── */}
         <section className="testimonials section--dark">
+          <picture className="testi-bg" aria-hidden>
+            <source media="(max-width: 700px)" srcSet="/img/Laadli-Krishna-Website-Images-Home-Page-800-600px.jpg" />
+            <source media="(max-width: 1300px)" srcSet="/img/Laadli-Krishna-Website-Images-Home-Page-1200-800px.jpg" />
+            <img src="/img/Laadli-Krishna-Website-Images-Home-Page-1600-900px.jpg" alt="" loading="lazy" />
+          </picture>
           <Feather seed={31} className="drift drift--testi" />
           <div className="wrap head-row head-row--end">
             <div>
@@ -231,11 +227,12 @@ export default function Home() {
       <footer className="footer">
         <div className="wrap footer-top">
           <div className="f-brand">
-            <a href="#top" className="logo"><span className="logo-mark">L</span><span className="logo-text">Laadli Group</span></a>
+            <a href="#top" className="logo"><img className="logo-mark" src="/brand/emblem.webp" width={44} height={44} alt="" /><span className="logo-text">Laadli Group</span></a>
             <p>Building sanctuaries in the land of Shri Krishna, where contemporary craftsmanship meets timeless devotion. Every home is crafted with reverence for what Vrindavan means.</p>
             <p className="deva">राधे राधे</p>
           </div>
-          <div><h4>Corporate office</h4><p>Laadli Group, Near Omaxe<br />Omaxe Chandrodaya Temple Road<br />Vrindavan, Mathura,<br />Uttar Pradesh 281121</p></div>
+          <div><h4>Corporate office</h4><p>Laadli Group Infra Pvt. Ltd.,<br />Near Omaxe Eternity,<br />Vrindavan, Uttar Pradesh – 281121</p></div>
+          <div><h4>Noida office</h4><p>2B, Tapasya Corp Heights,<br />Noida–Greater Noida Expressway, Sector 126,<br />Noida, Uttar Pradesh – 201313</p></div>
           <div><h4>Contact</h4><a href="tel:+917037030598">+91 703-703-0598</a><a href="mailto:sales@laadligroup.in">sales@laadligroup.in</a><a href="mailto:careers@laadligroup.in">careers@laadligroup.in</a></div>
           <div><h4>Explore</h4><a href="#projects">Our Projects</a><a href="#amenities">Amenities</a><a href="#updates">What’s Trending</a><a href="#story">Our Story</a></div>
           <div><h4>Quick links</h4><a href="#updates">Careers at Laadli</a><a href="#updates">Media Hub</a><a href="#updates">Blog</a><a href="#top">Disclaimer</a></div>

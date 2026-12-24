@@ -45,6 +45,22 @@ export default function FeatherField() {
     };
     img.src = "/brand/mor-pankh-360.webp";
 
+    // Cache the portrait bounds in page coordinates so the fixed foreground
+    // can fade away from the crown, face and flute without layout reads per frame.
+    const painting = document.querySelector<HTMLElement>(".hero-painting");
+    let portrait: { x: number; y: number; radius: number } | undefined;
+    const locatePortrait = () => {
+      if (!painting) return;
+      const rect = painting.getBoundingClientRect();
+      portrait = {
+        x: rect.left + rect.width * .655,
+        y: rect.top + scrollY + rect.height * .255,
+        radius: rect.width * .114,
+      };
+    };
+    const observer = new ResizeObserver(locatePortrait);
+    if (painting) observer.observe(painting);
+
     const feathers: Feather[] = [];
     const sparks: Spark[] = [];
 
@@ -67,15 +83,16 @@ export default function FeatherField() {
     };
 
     const resize = () => {
+      locatePortrait();
       dpr = Math.min(devicePixelRatio || 1, 2);
       w = innerWidth; h = innerHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       canvas.style.width = w + "px"; canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const target = reduce ? 4 : w < 700 ? 6 : 9;
+      const target = reduce ? 2 : w < 700 ? 2 : 4;
       while (feathers.length < target) feathers.push(spawn());
       feathers.length = target;
-      const sparkTarget = reduce ? 0 : w < 700 ? 26 : 60;
+      const sparkTarget = 0;
       while (sparks.length < sparkTarget) sparks.push(newSpark(true));
       sparks.length = sparkTarget;
     };
@@ -144,6 +161,11 @@ export default function FeatherField() {
           if (f.x < -m) f.x = w + m * 0.8;
           if (f.x > w + m) f.x = -m * 0.8;
 
+          const clearance = portrait
+            ? Math.hypot(f.x - portrait.x, f.y + scrollY - portrait.y) - portrait.radius
+            : Infinity;
+          const visibility = Math.min(1, (clearance - f.size * .9) / 54);
+          if (visibility <= 0) continue;
           const turn = Math.cos(t * f.flip + f.phase); // faux 3D turn
           const sp = sprites[f.sprite];
           const fw = f.size * 0.77, fh = f.size;
@@ -152,7 +174,7 @@ export default function FeatherField() {
           ctx.translate(f.x, f.y);
           ctx.rotate(f.rot + Math.sin(t * 0.6 + f.phase) * 0.18);
           ctx.scale(turn, 1); // a true 3D flip: the feather turns edge-on and over
-          ctx.globalAlpha = 0.35 + f.z * 0.6;
+          ctx.globalAlpha = (0.35 + f.z * 0.6) * visibility;
           if (f.z < 0.35) ctx.filter = `blur(${(0.35 - f.z) * 8}px)`;
           ctx.drawImage(sp, -fw * px, -fh * 0.28, fw, fh);
           ctx.restore();
@@ -174,6 +196,7 @@ export default function FeatherField() {
     document.addEventListener("visibilitychange", onVis);
 
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(raf); clearInterval(start);
       removeEventListener("resize", resize);
       removeEventListener("pointermove", onMove);

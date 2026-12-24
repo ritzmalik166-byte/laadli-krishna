@@ -15,7 +15,7 @@ export default function Header() {
   return (
     <header className={`header${open ? " is-open" : ""}`}>
       <a href="#top" className="logo" aria-label="Laadli Group, home">
-        <span className="logo-mark">L</span>
+        <img className="logo-mark" src="/brand/emblem.webp" width={44} height={44} alt="" />
         <span className="logo-text">Laadli Group<small>Where dreams come home</small></span>
       </a>
       <nav className="nav" aria-label="Main">

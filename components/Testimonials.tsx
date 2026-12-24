@@ -4,10 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { Arrow, Left } from "./Icons";
 
 const items = [
-  { q: "Buying at Laadli Govindvan felt less like a transaction and more like coming home. The devotion in every detail is real.", n: "Ms. Seema Khurana", p: "Laadli Govindvan · Residential" },
-  { q: "From the first site visit to handover, the team was transparent and genuinely caring. Our family couldn’t be happier.", n: "Mr. Sunny Kapoor", p: "Laadli Heights · Residential" },
-  { q: "The location, the peace, the quality of construction. Everything exceeded what we were promised. Truly a sacred space.", n: "Mr. Rajan Mehta", p: "Laadli Govindvan · Residential" },
-  { q: "Morning aarti from our balcony and the Yamuna breeze in the evening. Vrindavan finally feels like our own address.", n: "Mrs. Anjali Verma", p: "Laadli Heights · Residential" },
+  { q: "Buying at Laadli Govindvan felt less like a transaction and more like coming home. The devotion in every detail is real.", n: "Ms. Seema Khurana", p: "Laadli Govindvan" },
+  { q: "From the first site visit to handover, the team was transparent and genuinely caring. Our family couldn't be happier.", n: "Mr. Sunny Kapoor", p: "Laadli Heights" },
+  { q: "The location, the peace, the quality of construction — everything exceeded what we were promised. Truly a sacred space.", n: "Mr. Rajan Mehta", p: "Laadli Govindvan" },
+  { q: "I've invested in property before, but never with a builder this attentive. The amenities alone make it worth every rupee.", n: "Mrs. Anita Sharma", p: "Laadli Heights" },
+  { q: "Living so close to Vrindavan's spiritual heart, in a home built with such care, has been a blessing for my parents.", n: "Mr. Vikram Singh", p: "Laadli Govindvan" },
+  { q: "What stood out was the honesty. No hidden costs, no delays — just a beautiful home delivered exactly as shown.", n: "Ms. Priya Nair", p: "Laadli Heights" },
+  { q: "A rare mix of modern comfort and devotional calm. My family finally has the sanctuary we always dreamed of.", n: "Mr. Arun Gupta", p: "Laadli Govindvan" },
 ];
 
 export default function Testimonials() {

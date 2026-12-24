@@ -60,25 +60,19 @@ export default function Motion() {
       // ── Hero: the opening shot, after the title sequence
       gsap.set(".hero [data-split] .w", { yPercent: 115 });
       gsap.set(".hero-rise", { opacity: 0, y: 28 });
-      gsap.set(".hero-photo img", { scale: 1.35, filter: "brightness(.35) saturate(.6)" });
       gsap.set(".hero-feather", { opacity: 0, x: 200, y: 120, rotate: 50 });
       const heroIn = () => {
         const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-        tl.to(".hero-photo img", { scale: 1, filter: "brightness(1) saturate(1)", duration: 3.6, ease: "power2.out" }, 0)
-          .from(".hero-plate", { opacity: 0, duration: 2.4, ease: "power1.out" }, 0)
-          .to(".hero [data-split] .w", { yPercent: 0, duration: 1.4, stagger: 0.08 }, 0.6)
+        tl.to(".hero [data-split] .w", { yPercent: 0, duration: 1.4, stagger: 0.08 }, 0.6)
           .to(".hero-rise", { opacity: 1, y: 0, duration: 1.2, stagger: 0.12 }, 1)
-          .to(".hero-feather", { opacity: 1, x: 0, rotate: 0, duration: 2.4, ease: "power3.out" }, 1.1)
-          .from(".hero-moon", { scale: 0.6, opacity: 0, duration: 3, ease: "power2.out" }, 0);
+          .to(".hero-feather", { opacity: 1, x: 0, rotate: 0, duration: 2.4, ease: "power3.out" }, 1.1);
       };
       if (document.documentElement.classList.contains("is-intro")) window.addEventListener("intro:done", heroIn, { once: true });
       else heroIn();
 
-      // hero camera on scroll: push in on Krishna, copy drifts away
+      // Keep the painting at its native framing while the copy drifts away.
       gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } })
-        .to(".hero-photo img", { scale: 1.18, yPercent: 6 }, 0)
-        .to(".hero-copy", { yPercent: -30, opacity: 0 }, 0)
-        .to(".hero-moon", { yPercent: 40, scale: 1.3 }, 0);
+        .to(".hero-copy", { yPercent: -30, opacity: 0 }, 0);
 
       // ── Reveals
       gsap.utils.toArray<HTMLElement>("main section:not(.hero) [data-split]").forEach((el) => {
@@ -121,8 +115,6 @@ export default function Motion() {
           scrollTrigger: { trigger: group, start: "top 82%" },
         });
       });
-      // the chant ticker leans with the scroll
-      gsap.to(".ticker-track", { xPercent: -50, ease: "none", repeat: -1, duration: 38 });
     });
 
     // cards tilt toward the cursor

@@ -122,7 +122,7 @@ export default function Intro() {
         </svg>
         <span className="ld-flare" />
         <div className="ld-portrait">
-          <img src="/img/krishna-portrait.jpg" alt="" />
+          <img src="/img/Laadli-Krishna-Website-Images-Home-Page-828-1200px.jpg" alt="" />
           <span className="ld-moonglow" />
           <span className="ld-notes">{["♪", "♫", "♩", "♪", "♫"].map((n, k) => <i key={k} style={{ "--k": k } as React.CSSProperties}>{n}</i>)}</span>
         </div>
