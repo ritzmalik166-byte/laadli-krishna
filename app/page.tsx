@@ -100,7 +100,7 @@ export default function Home() {
 
         {/* ───────────── LEELA ───────────── */}
         <section className="leela section--dark" id="leela">
-          <div className="leela-bg" data-speed="-.18" aria-hidden><img src="/img/radha-krishna-1200.webp" alt="" /></div>
+          <div className="leela-bg" data-speed="-.18" aria-hidden><picture><source media="(max-width: 640px)" srcSet="/img/leela-bg-800.webp" /><source media="(max-width: 1024px)" srcSet="/img/leela-bg-1200.webp" /><img src="/img/leela-bg-1600.webp" alt="" loading="lazy" decoding="async" /></picture></div>
           <Feather seed={23} className="drift drift--leela" />
           <div className="wrap head-row">
             <div>

@@ -155,6 +155,7 @@ section { position: relative; padding: clamp(80px, 10vw, 128px) 0; overflow: hid
 
 /* ═════════ LEELA ═════════ */
 .leela-bg { position: absolute; inset: -20% 0; opacity: 0.12; mix-blend-mode: luminosity; }
+.leela-bg picture { display: block; width: 100%; height: 100%; }
 .leela-bg img { width: 100%; height: 100%; object-fit: cover; }
 .leela::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, var(--ink) 0%, transparent 30%, transparent 70%, var(--ink) 100%); }
 .head-row { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 64px; }
